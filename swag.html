@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWAG — портфолио команды разработчиков</title>
+<meta name="description" content="SWAG — портфолио команды разработчиков. Наши программы: OptiSwagic — оптимизатор ПК для Windows, и то, что будет дальше.">
+<meta name="theme-color" content="#06070a">
+<meta property="og:title" content="SWAG — портфолио команды разработчиков">
+<meta property="og:description" content="Делаем программы для Windows и веба. Первая программа — OptiSwagic, оптимизатор ПК для Windows.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial,sans-serif' font-size='30' font-weight='900' fill='%23ff6b2c' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#06070a;
+    --bg-2:#0c0e13;
+    --panel:rgba(255,255,255,.028);
+    --ink:#d9d6cd;
+    --muted:#7c7f91;
+    --accent:#c2632f;
+    --accent-2:#5d4e8a;
+    --line:rgba(255,255,255,.07);
+    --radius:18px;
+    --max:1120px;
+    --font-sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-sans);
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:var(--accent);color:#120a04}
+
+  /* Плавные переходы между страницами */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:vtOut .22s ease both}
+  ::view-transition-new(root){animation:vtIn .3s ease both}
+  @keyframes vtOut{to{opacity:0}}
+  @keyframes vtIn{from{opacity:0}}
+  body{transition:opacity .24s ease}
+  body.is-entering,body.is-leaving{opacity:0}
+  @media (prefers-reduced-motion:reduce){
+    body,body.is-entering,body.is-leaving{transition:none;opacity:1}
+    ::view-transition-old(root),::view-transition-new(root){animation:none}
+  }
+
+  .wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
+  @media (max-width:560px){.wrap{width:min(100% - 28px,var(--max))}}
+  section{padding:96px 0;position:relative}
+  @media (max-width:720px){section{padding:68px 0}}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,7,10,.84);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .brand{
+    display:inline-flex;align-items:center;gap:10px;
+    font-weight:900;font-size:20px;letter-spacing:.06em;text-decoration:none;
+    color:var(--ink);
+  }
+  .brand-dot{
+    width:12px;height:12px;border-radius:4px;
+    background-color:var(--accent);
+    transition:background-color .3s ease;
+  }
+  .brand:hover .brand-dot{background-color:var(--accent-2)}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a.nav-link{
+    color:var(--muted);text-decoration:none;font-size:15px;
+    transition:color .2s ease;
+  }
+  .nav a.nav-link:hover,.nav a.nav-link:focus-visible{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid transparent;border-radius:999px;
+    padding:11px 20px;font:inherit;font-weight:600;font-size:15px;line-height:1.2;
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .btn:focus-visible,.nav-link:focus-visible,.menu-toggle:focus-visible,a:focus-visible{
+    outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;
+  }
+  .btn-primary{
+    background:#9c4f24;
+    color:#f0e7db;box-shadow:0 8px 22px -12px rgba(0,0,0,.8);
+  }
+  .btn-primary:hover{transform:translateY(-2px);background:#b05a29;box-shadow:0 10px 24px -12px rgba(0,0,0,.9)}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border-color:var(--line);
+  }
+  .btn-ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+  .btn-sm{padding:9px 16px;font-size:14px}
+
+  .menu-toggle{
+    display:none;background:none;border:1px solid var(--line);border-radius:10px;
+    width:42px;height:42px;padding:0;cursor:pointer;color:var(--ink);
+    align-items:center;justify-content:center;
+  }
+  @media (max-width:780px){
+    .menu-toggle{display:inline-flex}
+    .nav{
+      position:absolute;top:64px;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:4px;
+      background:#0b0d12;border-bottom:1px solid var(--line);
+      padding:12px 20px 20px;
+      display:none;
+    }
+    .nav.open{display:flex}
+    .nav a.nav-link{padding:12px 4px;font-size:17px}
+    .nav .btn{margin-top:8px;justify-content:center}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:104px 0 88px;overflow:hidden}
+  @media (max-width:720px){.hero{padding:64px 0 56px}}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(620px 420px at var(--mx,75%) var(--my,20%),rgba(93,78,138,.12),transparent 70%),
+      radial-gradient(540px 380px at 8% 100%,rgba(194,99,47,.06),transparent 70%);
+    transition:background .2s linear;
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;
+  }
+  @media (max-width:940px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+  .hero h1{
+    margin:0;
+    font-size:clamp(64px,12vw,148px);
+    line-height:.86;
+    letter-spacing:-.045em;
+    font-weight:900;
+    background:linear-gradient(100deg,#e3dfd5 15%,var(--ink) 45%,var(--accent) 78%,var(--accent-2) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    margin:26px 0 0;max-width:34em;font-size:clamp(17px,2.1vw,21px);color:#b6b8c4;
+  }
+  .hero-sub strong{color:var(--ink);font-weight:700}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:8px 26px;margin:40px 0 0;padding:0;list-style:none;
+    font-family:var(--font-mono);font-size:13px;color:var(--muted);
+  }
+  .hero-meta li{display:flex;align-items:center;gap:8px}
+  .hero-meta li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+  /* Terminal */
+  .terminal{
+    background:#0a0b10;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;
+    overflow:hidden;
+    transform:rotate(.6deg);
+  }
+  @media (max-width:940px){.terminal{transform:none}}
+  .terminal-bar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    background:rgba(255,255,255,.02);border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);font-size:12px;color:var(--muted);
+  }
+  .terminal-bar .dots{display:flex;gap:6px;margin-right:8px}
+  .terminal-bar .dots span{width:10px;height:10px;border-radius:50%;background:#23262f}
+  .terminal-bar .dots span:nth-child(1){background:#8f3c38}
+  .terminal-bar .dots span:nth-child(2){background:#96702c}
+  .terminal-bar .dots span:nth-child(3){background:#3c7a4e}
+  .terminal-body{
+    margin:0;padding:20px 20px 24px;
+    font-family:var(--font-mono);font-size:13.5px;line-height:1.8;color:#a3a6b3;
+    white-space:pre-wrap;word-break:break-word;min-height:228px;
+  }
+  .terminal-body .term-line{display:inline-block;animation:termLine .32s ease both}
+  .terminal-body .term-line:nth-child(1){animation-delay:.15s}
+  .terminal-body .term-line:nth-child(2){animation-delay:.55s}
+  .terminal-body .term-line:nth-child(3){animation-delay:.9s}
+  .terminal-body .term-line:nth-child(4){animation-delay:1.25s}
+  .terminal-body .term-line:nth-child(5){animation-delay:1.6s}
+  @keyframes termLine{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.terminal-body .term-line{animation:none}}
+  .terminal-body .cmd{color:var(--ink)}
+  .terminal-body .ok{color:#5d9c77}
+  .terminal-body .acc{color:var(--accent)}
+  .terminal-body .vio{color:#8e82bd}
+  .cursor{
+    display:inline-block;width:8px;height:16px;vertical-align:-2px;margin-left:2px;
+    background:var(--accent);animation:blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+
+  /* ---------- Section headers ---------- */
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:40px;flex-wrap:wrap}
+  .sec-num{font-family:var(--font-mono);font-size:13px;color:var(--accent);letter-spacing:.06em}
+  .sec-head h2{margin:0;font-size:clamp(28px,4.4vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+  .sec-lead{margin:10px 0 0;max-width:46em;color:var(--muted);font-size:17px}
+
+  /* ---------- About ---------- */
+  .about{border-top:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:36px}}
+  .about-copy p{margin:0 0 18px;font-size:clamp(17px,2vw,20px);color:#b8bac5;max-width:34em}
+  .about-copy p:last-child{margin-bottom:0}
+  .about-copy .hl{color:var(--ink);font-weight:700}
+  .fact-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .fact{
+    display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;
+    padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  }
+  .fact b{font-family:var(--font-mono);font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--accent);letter-spacing:-.02em;line-height:1}
+  .fact span{color:var(--muted);font-size:15px}
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+  @media (max-width:700px){.team{grid-template-columns:1fr}}
+  .team-card{
+    border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;background:var(--panel);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .team-card .tag{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.05em}
+  .team-card h3{margin:0;font-size:21px;letter-spacing:-.01em}
+  .team-card p{margin:0;color:var(--muted);font-size:15px}
+  .team-card a{color:var(--accent);text-decoration:none}
+  .team-card a:hover{text-decoration:underline}
+
+  /* ---------- Projects ---------- */
+  .projects{border-top:1px solid var(--line)}
+  .project{
+    position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    background:
+      radial-gradient(560px 300px at 90% 0%,rgba(194,99,47,.08),transparent 65%),
+      radial-gradient(460px 300px at 0% 100%,rgba(93,78,138,.08),transparent 65%),
+      var(--bg-2);
+    padding:clamp(24px,4vw,44px);
+  }
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+  .project h3{margin:0;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.035em;font-weight:900}
+  .project h3 span{color:var(--accent)}
+  .project-badge{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;
+    padding:7px 12px;border-radius:999px;border:1px solid rgba(194,99,47,.32);
+    color:var(--accent);background:rgba(194,99,47,.06);white-space:nowrap;
+  }
+  .project-desc{margin:18px 0 0;max-width:44em;font-size:clamp(16px,1.9vw,19px);color:#b7b9c5}
+  .project-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0 0;
+  }
+  @media (max-width:760px){.project-stats{grid-template-columns:repeat(2,1fr)}}
+  .pstat{padding:16px 16px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18)}
+  .pstat b{display:block;font-family:var(--font-mono);font-size:clamp(20px,2.6vw,28px);color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+  .pstat span{display:block;margin-top:4px;color:var(--muted);font-size:13.5px}
+  .project-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+  .project-next{
+    margin-top:20px;border:1px dashed var(--line);border-radius:24px;padding:28px clamp(20px,4vw,40px);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    color:var(--muted);
+  }
+  .project-next p{margin:0;max-width:32em}
+  .project-next strong{color:var(--ink);font-weight:700}
+  .project-next code{font-family:var(--font-mono);font-size:13px;color:var(--accent)}
+
+  /* ---------- Contact ---------- */
+  .contact{border-top:1px solid var(--line)}
+  .contact-box{
+    border-radius:26px;padding:clamp(28px,5vw,60px);
+    background:
+      radial-gradient(600px 340px at 15% 0%,rgba(93,78,138,.12),transparent 65%),
+      radial-gradient(560px 320px at 100% 100%,rgba(194,99,47,.09),transparent 65%),
+      var(--bg-2);
+    border:1px solid var(--line);
+  }
+  .contact-box h2{margin:0;font-size:clamp(32px,6vw,64px);line-height:1;letter-spacing:-.035em;font-weight:900}
+  .contact-box p{margin:16px 0 0;max-width:36em;color:#b6b8c4}
+  .contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .contact-note{margin-top:26px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);padding:30px 0 40px}
+  .footer-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+  .footer-row .brand{font-size:17px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="SWAG — на главную"><span class="brand-dot" aria-hidden="true"></span>SWAG</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Открыть меню">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="siteNav" aria-label="Основная навигация">
+      <a class="nav-link" href="#about">О нас</a>
+      <a class="nav-link" href="projects.html">Программы</a>
+      <a class="nav-link" href="#contact">Контакты</a>
+      <a class="btn btn-primary btn-sm" href="https://t.me/swag1c" target="_blank" rel="noopener">Написать нам</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">SWAG</h1>
+        <p class="hero-sub">Портфолио <strong>команды SWAG</strong>. Придумываем, собираем и выкладываем программы, которыми пользуемся сами. Начали с <strong>OptiSwagic</strong> — оптимизатора ПК для Windows.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="projects.html">Смотреть программы</a>
+          <a class="btn btn-ghost" href="https://t.me/swag1c" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+        <ul class="hero-meta">
+          <li>2 автора</li>
+          <li>1 проект в продакшене</li>
+          <li>Windows · веб · инструменты</li>
+        </ul>
+      </div>
+
+      <div class="terminal" aria-label="Пример того, как мы собираем проект">
+        <div class="terminal-bar">
+          <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>swag — vibe session</span>
+        </div>
+        <pre class="terminal-body" id="termBody"><span class="term-line cmd">$ vibe new swag-site</span>
+<span class="term-line"><span class="ok">✓</span> идея: портфолио SWAG</span>
+<span class="term-line"><span class="ok">✓</span> стек: HTML · CSS · JS</span>
+<span class="term-line"><span class="acc">→</span> собираем <span class="vio">hero, проекты, контакты</span></span>
+<span class="term-line"><span class="ok">✓</span> сайт готов. осталось — <span class="acc">выложить</span><span class="cursor" aria-hidden="true"></span></span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <div>
+          <h2 id="aboutTitle">Кто такие SWAG</h2>
+          <p class="sec-lead">Небольшая команда разработчиков. Без офисов, спринтов и часовых созвонов — только идея, редактор и желание сделать что-то полезное.</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>SWAG — это <span class="hl">мы вдвоём</span>. Один придумывает и собирает программы, второй помогает с идеями, тестами и тем, чтобы всё работало у обычного человека, а не только на нашей машине.</p>
+          <p>Мы верим, что <span class="hl">хороший инструмент можно сделать быстро</span>, если не усложнять: понятный интерфейс, честные функции и никаких лишних подписок. Так появился OptiSwagic — и так будет с каждым следующим проектом.</p>
+          <p>Эта страница — наше портфолио. Оно пока короткое: один готовый проект и много идей в голове. Дальше — больше.</p>
+        </div>
+
+        <ul class="fact-list reveal" aria-label="SWAG в цифрах">
+          <li class="fact"><b>2</b><span>автора в команде</span></li>
+          <li class="fact"><b>1</b><span>готовый проект — OptiSwagic, уже можно скачать</span></li>
+          <li class="fact"><b>∞</b><span>идей, которые ждут своей очереди</span></li>
+        </ul>
+      </div>
+
+      <div class="team">
+        <article class="team-card reveal">
+          <span class="tag">автор · код и релизы</span>
+          <h3>swag1c</h3>
+          <p>Пишет код, собирает сборки и отвечает на сообщения. <a href="https://t.me/swag1c" target="_blank" rel="noopener">Telegram @swag1c</a></p>
+        </article>
+        <article class="team-card reveal">
+          <span class="tag">автор · идеи и тесты</span>
+          <h3>rane</h3>
+          <p>Помогает с идеями, проверяет сборки и следит, чтобы всё работало у обычных пользователей. <a href="https://t.me/raneranerane" target="_blank" rel="noopener">Telegram @raneranerane</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects" aria-labelledby="projectsTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <div>
+          <h2 id="projectsTitle">Наши программы</h2>
+          <p class="sec-lead">Пока здесь одна программа — зато рабочая, с бесплатной версией и релизом на GitHub.</p>
+        </div>
+      </div>
+
+      <article class="project reveal" aria-labelledby="optiTitle">
+        <div class="project-top">
+          <h3 id="optiTitle">Opti<span>Swagic</span></h3>
+          <span class="project-badge">оптимизатор ПК · Windows</span>
+        </div>
+        <p class="project-desc">Оптимизатор для Windows, который выжимает из компьютера больше FPS и меньше лагов: <strong>1500+ команд PowerShell</strong> в 9 категориях, <strong>8 пресетов в один клик</strong>, игровой буст, чистка UWP, сеть, драйверы и каталог из <strong>1500+ программ</strong> с установкой через Winget. Версия Free бесплатна и работает без ключа.</p>
+
+        <div class="project-stats">
+          <div class="pstat"><b>1500+</b><span>команд PowerShell</span></div>
+          <div class="pstat"><b>8</b><span>пресетов в клик</span></div>
+          <div class="pstat"><b>1500+</b><span>программ в каталоге</span></div>
+          <div class="pstat"><b>0 ₽</b><span>версия Free</span></div>
+        </div>
+
+        <div class="project-actions">
+          <a class="btn btn-primary" href="projects.html#optiswagic">Подробнее о программе</a>
+          <a class="btn btn-ghost" href="https://github.com/Swag1c/optiswagic-app/releases/download/v0.2.0/pc_optimizer.exe" target="_blank" rel="noopener">Скачать бесплатно</a>
+          <a class="btn btn-ghost" href="https://swag1c.github.io/optiswagic/optiswagic.html" target="_blank" rel="noopener">Открыть страницу проекта</a>
+          <a class="btn btn-ghost" href="https://github.com/Swag1c/optiswagic-app" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <div class="project-next reveal">
+        <p><strong>Следующий проект появится здесь.</strong> Мы добавим его, как только будет что показать — без заглушек и выдуманных скриншотов.</p>
+        <code>// слот свободен</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2 id="contactTitle">Есть идея или вопрос?</h2>
+        <p>Напишите нам в Telegram — отвечаем быстрее всего. Можно предложить проект, сообщить о баге в OptiSwagic или просто поздороваться.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://t.me/swag1c" target="_blank" rel="noopener">Telegram @swag1c</a>
+          <a class="btn btn-primary" href="https://t.me/raneranerane" target="_blank" rel="noopener">Telegram @raneranerane</a>
+          <a class="btn btn-ghost" href="https://discord.com/app" target="_blank" rel="noopener">Discord: Sw4g1c</a>
+        </div>
+        <p class="contact-note">SWAG · разработка · 2026</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>SWAG</a>
+    <span>© 2026 SWAG. Сделано командой SWAG.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mobile menu
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('siteNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Открыть меню');
+      });
+    });
+  }
+
+  // Pointer glow in hero (subtle, only fine pointers)
+  var hero = document.getElementById('hero');
+  if (hero && !reduceMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    var raf = 0, px = 0, py = 0;
+    function apply() {
+      raf = 0;
+      hero.style.setProperty('--mx', px + '%');
+      hero.style.setProperty('--my', py + '%');
+    }
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      px = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      py = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+  }
+
+  // Reveal on scroll
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Плавные переходы между страницами (fallback для браузеров без View Transitions)
+  var nativeVT = false;
+  try { nativeVT = CSS.supports('selector(::view-transition-old(root))'); } catch (e) {}
+  if (!reduceMotion && !nativeVT) {
+    document.body.classList.add('is-entering');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { document.body.classList.remove('is-entering'); });
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) document.body.classList.remove('is-leaving', 'is-entering');
+    });
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || a.target === '_blank' || a.hasAttribute('download')) return;
+      if (/^(https?:|mailto:|tel:|\/\/)/i.test(href)) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search) {
+        if (url.hash && url.hash !== location.hash) { e.preventDefault(); location.hash = url.hash; }
+        return;
+      }
+      e.preventDefault();
+      var dest = a.href;
+      document.body.classList.add('is-leaving');
+      var done = false;
+      function go() { if (done) return; done = true; location.href = dest; }
+      setTimeout(go, 260);
+      window.addEventListener('pagehide', go);
+    });
+  }
+})();
+</script>
+</body>
+</html>
